@@ -33,7 +33,7 @@ class BipartiteAll:
             self._graph = networkx.Graph()
             for edge_tple in self.source_target_bipartite_dic:
                 bipartite_obj = self.source_target_bipartite_dic[edge_tple]
-                if isinstance(bipartite_obj.networkx, networkx.Graph):
+                if not bipartite_obj.networkx.is_directed():
                     edge_data_lst = [(u, v, bipartite_obj.networkx[u][v]) for u, v in bipartite_obj.networkx.edges]
                     self._graph.add_edges_from(edge_data_lst)
         return self._graph
@@ -46,7 +46,7 @@ class BipartiteAll:
             self._digraph = networkx.DiGraph()
             for edge_tple in self.source_target_bipartite_dic:
                 bipartite_obj = self.source_target_bipartite_dic[edge_tple]
-                if isinstance(bipartite_obj.networkx, networkx.Graph):
+                if bipartite_obj.networkx.is_directed():
                     edge_data_lst = [(u, v, bipartite_obj.networkx[u][v]) for u, v in bipartite_obj.networkx.edges]
                     self._digraph.add_edges_from(edge_data_lst)
         return self._digraph

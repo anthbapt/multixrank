@@ -38,7 +38,7 @@ class Multiplex:
             self._multigraph = networkx.MultiGraph()
             self._multigraph.add_nodes_from(self.nodes, multiplex=self.key)
             for layer in self.layer_tuple:
-                if isinstance(layer.networkx, networkx.Graph):
+                if not layer.networkx.is_directed():
                     edge_data_lst = [(u, v, layer.networkx[u][v]) for u, v in layer.networkx.edges]
                     self._multigraph.add_edges_from(edge_data_lst)
         return self._multigraph
