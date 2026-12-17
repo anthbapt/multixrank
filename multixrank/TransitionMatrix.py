@@ -159,8 +159,7 @@ class TransitionMatrix:
         # list with layer count for each multiplex
         self_L = [len(x.layer_tuple) for x in self.multiplex_all.multiplex_tuple]
         for k in range(len(diago_up)):
-            if (self_L[beta] == 1) and (adjacency[
-                                            k] == 0):  # node not in multiplex alpha, only in bip
+            if adjacency[k] == 0:  # no intra-multiplex outgoing edges, only bipartite
                 diago_up[k] = 0
                 list_value_diago = numpy.zeros(len(self_L))
                 for l in range(len(self_L)):
@@ -173,6 +172,8 @@ class TransitionMatrix:
                         norm += list_value_diago[l]
                 if diago_down[k] == 0:
                     diago_down[k] = 1
+                elif norm == 0:
+                    diago_down[k] = 0
                 else:
                     diago_down[k] = (self.lamb[alpha, beta] / norm) * (
                                 1 / diago_down[k])
