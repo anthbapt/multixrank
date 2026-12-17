@@ -65,10 +65,9 @@ class Output:
 
         # Multiplex directed edges
         for u, v, edgeidx in self.multiplexall.multidigraph.edges:
-            if u in selected_nodes or v in selected_nodes:
-                edge_data_dic = self.multiplexall.multigraph.get_edge_data(u, v)
-                for edge_key in edge_data_dic:
-                    out_lst.append((u, edge_data_dic['network_key'], v))
+            if (u in selected_nodes) or (v in selected_nodes):
+                edge_data_dic = self.multiplexall.multidigraph.get_edge_data(u, v, edgeidx)
+                out_lst.append((u, edge_data_dic['network_key'], v))
 
         # Bipartite undirected edges
         for u, v in bipartiteall.graph.edges:
