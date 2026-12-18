@@ -41,9 +41,9 @@ class Output:
 
         if (self.aggregation != "nomean"):
             self._df = self._df.drop_duplicates(['multiplex', 'node'], keep='first')
-            self._df.sort_values('score', ascending=False, inplace=True)
+            self._df = self._df.sort_values('score', ascending=False)
         else:
-            self._df.sort_values(by=['multiplex', 'score'], ascending=[True,False], inplace=True)
+            self._df = self._df.sort_values(by=['multiplex', 'score'], ascending=[True, False])
 
         #######################################################################
         #

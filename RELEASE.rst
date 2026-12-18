@@ -1,8 +1,10 @@
-**Changes In Version 0.4.1 (unreleased)**
+**Changes In Version 0.4.1 (Dec 18, 2026)**
 
+- Version 0.4.0 was tagged on GitHub but not published on PyPI: its changes (below) are released on PyPI in this version. Users of PyPI go directly from 0.3 to 0.4.1
+- MAINT Removed the deprecation warnings of recent SciPy and pandas versions. The results are identical
 - BUG Fixed the restart vector of the personalised PageRank (``pr`` argument) for multiplexes with several layers: a non-uniform ``pr`` put its weights on the wrong nodes (``numpy.repeat`` instead of ``numpy.tile``). A uniform ``pr`` and the seed-file strategy were not affected. The bug was present in the former releases, including 0.3. Reported and fixed by Philipp (@phfr), PR #14
 
-**Changes In Version 0.4.0 (Dec 18, 2026)**
+**Changes In Version 0.4.0 (Dec 18, 2026, GitHub only)**
 
 - **BREAKING CHANGE** The default order of the columns in the files of directed multiplex layers is now ``source target``: a line ``X Y`` is the edge ``X -> Y``, as in the Cytoscape SIF format and networkx. Before this update, it was read as ``Y -> X``. To run a directed network written for the earlier releases, add ``edge_direction: target_source`` to the config file. A warning is logged when a directed layer is read without this parameter. Undirected networks and bipartite files are not affected
 - NEW ``edge_direction`` config parameter (``source_target`` or ``target_source``) and documentation of the direction of the edges in the network files

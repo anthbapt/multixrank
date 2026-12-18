@@ -66,7 +66,7 @@ class TransitionMatrix:
         return self.Diago
 
     # 1.2.3.3 :
-    def get_normalisation_alpha_alpha(self, alpha, adjacency, diago) -> scipy.sparse.csr.csr_matrix:
+    def get_normalisation_alpha_alpha(self, alpha, adjacency, diago) -> scipy.sparse.csr_matrix:
         """
 
         Function that compute Normalization for the alpha_alpha term of Transition matrix.
@@ -81,7 +81,7 @@ class TransitionMatrix:
             to normalize.
 
         Returns :
-                alpha_alpha (scipy.sparse.csr.csr_matrix) : Normalized Supra-adjacency matrix for i .
+                alpha_alpha (scipy.sparse.csr_matrix) : Normalized Supra-adjacency matrix for i .
 
         """
 
@@ -121,8 +121,8 @@ class TransitionMatrix:
                     diago_up[k] = 1
                 else : 
                     diago_up[k] = norm*(1/diago_up[k])
-        Normalization_matrix_up = scipy.sparse.diags(diago_up, format = "coo")
-        Normalization_matrix_down = scipy.sparse.diags(diago_down, format = "coo")
+        Normalization_matrix_up = scipy.sparse.diags(diago_up, format="coo", dtype=float)
+        Normalization_matrix_down = scipy.sparse.diags(diago_down, format="coo", dtype=float)
         Transition_up = adjacency.dot(Normalization_matrix_up)
         Transition_down = adjacency.dot(Normalization_matrix_down) 
         alpha_alpha = Transition_up + Transition_down
@@ -130,7 +130,7 @@ class TransitionMatrix:
 
     # 1.2.3.2 :
     def get_normalization_bipartite_alpha_beta(self, alpha, beta,
-                                               matrix, diago) -> scipy.sparse.csr.csr_matrix:
+                                               matrix, diago) -> scipy.sparse.csr_matrix:
         """
 
         Function that compute Normalization for the alpha_beta term of Transition matrix.
@@ -145,7 +145,7 @@ class TransitionMatrix:
             normalize.
 
         Returns :
-                alpha_beta (scipy.sparse.csr.csr_matrix) : Normalized bipartite between i and j.
+                alpha_beta (scipy.sparse.csr_matrix) : Normalized bipartite between i and j.
 
         """
 
@@ -183,8 +183,8 @@ class TransitionMatrix:
                     diago_up[k] = 1
                 else:
                     diago_up[k] = self.lamb[alpha, beta] * (1 / diago_up[k])
-        Normalization_matrix_up = scipy.sparse.diags(diago_up, format="coo")
-        Normalization_matrix_down = scipy.sparse.diags(diago_down, format="coo")
+        Normalization_matrix_up = scipy.sparse.diags(diago_up, format="coo", dtype=float)
+        Normalization_matrix_down = scipy.sparse.diags(diago_down, format="coo", dtype=float)
         Transition_up = matrix.dot(Normalization_matrix_up)
         Transition_down = matrix.dot(Normalization_matrix_down)
         alpha_beta = Transition_up + Transition_down
