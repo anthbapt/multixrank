@@ -4,6 +4,12 @@ All notable changes to MultiXrank are documented in this file.
 
 ---
 
+## [0.4.1] - unreleased
+
+* BUG Fixed the restart vector of the personalised PageRank (`pr` argument of `Multixrank`) for multiplexes with several layers: the node weights were expanded with `numpy.repeat` although the states are ordered layer by layer, so a non-uniform `pr` put its weights on the wrong nodes (for example `pr = [1, 0, 0]` on 2 layers gave `[.5, .5, 0, 0, 0, 0]` instead of `[.5, 0, 0, .5, 0, 0]`). A uniform `pr` and the seed-file strategy were not affected. The bug was already present in the former releases, including 0.3. Reported and fixed by Philipp ([@phfr](https://github.com/phfr)), pull request [#14](https://github.com/anthbapt/multixrank/pull/14), together with unit tests.
+
+---
+
 ## [0.4.0] - 2026-12-18
 
 This version contains the changes of 18 December 2026. The number 0.3 had already been published on PyPI with the former code, so these changes are released as 0.4.0. They are referred to below as "this update", and "the former releases" are all the releases before 18 December 2026 (including 0.3).

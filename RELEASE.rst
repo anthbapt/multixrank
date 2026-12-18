@@ -1,3 +1,7 @@
+**Changes In Version 0.4.1 (unreleased)**
+
+- BUG Fixed the restart vector of the personalised PageRank (``pr`` argument) for multiplexes with several layers: a non-uniform ``pr`` put its weights on the wrong nodes (``numpy.repeat`` instead of ``numpy.tile``). A uniform ``pr`` and the seed-file strategy were not affected. The bug was present in the former releases, including 0.3. Reported and fixed by Philipp (@phfr), PR #14
+
 **Changes In Version 0.4.0 (Dec 18, 2026)**
 
 - **BREAKING CHANGE** The default order of the columns in the files of directed multiplex layers is now ``source target``: a line ``X Y`` is the edge ``X -> Y``, as in the Cytoscape SIF format and networkx. Before this update, it was read as ``Y -> X``. To run a directed network written for the earlier releases, add ``edge_direction: target_source`` to the config file. A warning is logged when a directed layer is read without this parameter. Undirected networks and bipartite files are not affected
