@@ -125,4 +125,14 @@ There is a ranking file for each multiplex:
 
 The `MultiXrank documentation <https://multixrank-doc.readthedocs.io/>`_ is hosted at ReadTheDocs.
 
+Acknowledgements
+----------------
+
+I would like to thank all the users for their help and support in improving MultiXrank,
+and in particular: Philipp Friedrich (`@phfr <https://github.com/phfr>`_, menchelab),
+Corentin Drezen (`@cdrezen <https://github.com/cdrezen>`_),
+Rémi Trimbour (`@r-trimbour <https://github.com/r-trimbour>`_) and
+Galadriel Brière (`@galadrielbriere <https://github.com/galadrielbriere>`_).
+
+
 MultiXrank is maintained by Anthony Baptista (anthony dot baptista at kcl dot ac dot uk)
