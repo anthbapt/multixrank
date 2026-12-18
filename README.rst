@@ -25,7 +25,7 @@ https://doi.org/10.1038/s42005-022-00937-9
 The scripts used in the paper and adaptable for your own applications of MultiXrank are available there: https://github.com/anthbapt/multixrank-tools
 
 
-Commands for a quick installation:
+Commands for a quick installation (Python 3.10 or later is required):
 
 .. code-block:: bash
 
@@ -122,6 +122,10 @@ There is a ranking file for each multiplex:
     1	7	0.250002565842259
     1	169	0.0025983048938841304
     1	199	0.0018837852068513332
+
+**Directed networks.** For directed multiplex layers, a line ``X Y`` of a network file is the edge from ``X`` to ``Y`` by default.
+The releases before 18 December 2026 (up to 0.3) read it as ``Y`` to ``X``: add ``edge_direction: target_source`` to the configuration file to run directed networks written for these releases.
+See the `change log <https://github.com/anthbapt/multixrank/blob/master/CHANGELOG.md>`_ and the reference documentation for details.
 
 The `MultiXrank documentation <https://multixrank-doc.readthedocs.io/>`_ is hosted at ReadTheDocs.
 

@@ -1,22 +1,22 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Personalised PageRank &mdash; multixrank 0.2 documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="../../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+  <title>Personalised PageRank &mdash; multixrank 0.3 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
   
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=b489f392"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -84,7 +84,7 @@
            <div itemprop="articleBody">
              
   <section id="personalised-pagerank">
-<span id="id1"></span><h1>Personalised PageRank<a class="headerlink" href="#personalised-pagerank" title="Permalink to this heading"></a></h1>
+<span id="id1"></span><h1>Personalised PageRank<a class="headerlink" href="#personalised-pagerank" title="Link to this heading"></a></h1>
 <p>By default, multiXrank uses a set of seed(s) to define the initial restart probability of the random walk with restart.
 However, is possible to bypass this selection of seed(s) by using an ad-hoc initial restart probability.
 This ad-hoc initial restart probability is defined as a normalised distribution of all the nodes.
@@ -113,15 +113,15 @@ This multilayer network is composed of the following networks:</p>
 </pre></div>
 </div>
 <p>Notably, in the multilayer network considered here, there are 69 nodes: 18 nodes in the first multiplex network, 28 in the second multiplex network, and 23 in the third multiplex network.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-<span class="kn">import</span> <span class="nn">multixrank</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">multixrank</span>
 
 <span class="n">num_nodes</span> <span class="o">=</span> <span class="mi">69</span>
 <span class="n">proba_init</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">num_nodes</span><span class="p">)</span><span class="o">/</span><span class="n">num_nodes</span>
-<span class="n">multixrank</span><span class="o">.</span><span class="n">Example</span><span class="p">()</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="s2">&quot;airport_test&quot;</span><span class="p">)</span>
-<span class="n">multixrank_obj</span> <span class="o">=</span> <span class="n">multixrank</span><span class="o">.</span><span class="n">Multixrank</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="s2">&quot;airport_test/config_minimal.yml&quot;</span><span class="p">,</span> <span class="n">wdir</span><span class="o">=</span><span class="s2">&quot;airport_test&quot;</span><span class="p">,</span> <span class="n">pr</span> <span class="o">=</span> <span class="n">proba_init</span><span class="p">)</span>
+<span class="n">multixrank</span><span class="o">.</span><span class="n">Example</span><span class="p">()</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="s2">"airport_test"</span><span class="p">)</span>
+<span class="n">multixrank_obj</span> <span class="o">=</span> <span class="n">multixrank</span><span class="o">.</span><span class="n">Multixrank</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="s2">"airport_test/config_minimal.yml"</span><span class="p">,</span> <span class="n">wdir</span><span class="o">=</span><span class="s2">"airport_test"</span><span class="p">,</span> <span class="n">pr</span> <span class="o">=</span> <span class="n">proba_init</span><span class="p">)</span>
 <span class="n">ranking_df</span> <span class="o">=</span> <span class="n">multixrank_obj</span><span class="o">.</span><span class="n">random_walk_rank</span><span class="p">()</span>
-<span class="n">multixrank_obj</span><span class="o">.</span><span class="n">write_ranking</span><span class="p">(</span><span class="n">ranking_df</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="s2">&quot;output_airport_test&quot;</span><span class="p">)</span>
+<span class="n">multixrank_obj</span><span class="o">.</span><span class="n">write_ranking</span><span class="p">(</span><span class="n">ranking_df</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="s2">"output_airport_test"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>We remark that if the initial probability distribution is uniform, then this approach is the well-known PageRank method [1].</p>

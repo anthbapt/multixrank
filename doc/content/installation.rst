@@ -1,6 +1,8 @@
 Installation
 =================================================
 
+MultiXrank requires Python 3.10 or later. It is tested with Python 3.10 to 3.15.
+
 Commands for a quick installation:
 
 .. code-block:: bash

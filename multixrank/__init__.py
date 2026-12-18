@@ -188,10 +188,13 @@ class Multixrank(object):
 
         Args:
             rwr_ranking_df (pandas.DataFrame) : A pandas Dataframe with columns: multiplex, node, layer, score, which is the output of the random_walk_rank function
-            path (str): Path to the TSV file with the random walk results
-            top (int): Top nodes based on the random walk score to be included in the TSV file
-            top_type (str): "per layer" (top nodes for each layer) or "all" (top nodes any layer)
-            aggregation (str): One of "none", "geometric mean" or "sum"
+            path (str): Path to the SIF file
+            top (int): Top nodes based on the random walk score to be included in the SIF file
+            top_type (str): "layered" (top nodes for each multiplex) or "all" (top nodes of any multiplex)
+            aggregation (str): One of "nomean", "gmean", "hmean", "mean", or "sum"
+
+        Directed edges are written from the node where the random walker leaves to the node where it arrives,
+        whatever the value of the 'edge_direction' parameter of the configuration file.
         """
 
         if not (aggregation in ['nomean', 'gmean', 'hmean', 'mean', 'sum']):

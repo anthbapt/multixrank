@@ -4,7 +4,7 @@ Score aggregations
 ========================
 
 In multiXrank version v.0.1, the scores of the nodes in the different layers of each multiplex network were aggregated using a geometric mean.
-In the latest version of multiXrank (v.0.2), the user can choose an aggregation strategy between the following ones:
+Since version v.0.2, the user can choose an aggregation strategy between the following ones:
 
     * nomean: non-aggregated score
         .. math::
@@ -33,8 +33,15 @@ By default, the aggregation uses the geometric mean. If the user wants to use an
     multixrank_obj = multixrank.Multixrank(config="airport/config_minimal.yml", wdir="airport")
     ranking_df = multixrank_obj.random_walk_rank()
     multixrank_obj.write_ranking(ranking_df, path="output_airport", aggregation = "mean")
-    
-    
+
+The ``write_ranking`` method also returns the aggregated ranking as a pandas DataFrame, and ``path`` is optional.
+To get the ranking in Python without writing any file, omit ``path``:
+
+.. code-block:: python
+
+    aggregated_df = multixrank_obj.write_ranking(ranking_df, aggregation = "sum")
+    print(aggregated_df.head())
+
 
 The example code presented above uses the airport multilayer network described in the Quick start section.
 This multilayer network is composed of the following networks:

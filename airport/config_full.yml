@@ -2,6 +2,9 @@ seed: seeds.txt
 r: 0.7
 # self_loops: Are self-loops allowed? 1 yes, 0 not
 self_loops: 1
+# edge_direction: order of the two columns of the files of the directed multiplex layers (graph_type 10 or 11).
+# source_target (default): a line "X Y" is the edge X -> Y. target_source: a line "X Y" is the edge Y -> X (releases up to 0.3).
+# edge_direction: source_target
 # eta: Restart probability for each multiplex. Must sum up to one.
 eta: [1, 0, 0]
 #4. Inter multiplex Networks Jump Probability (lambda)

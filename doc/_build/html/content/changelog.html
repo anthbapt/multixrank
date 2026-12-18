@@ -1,21 +1,21 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Change Log &mdash; multixrank 0.2 documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+  <title>Change Log &mdash; multixrank 0.3 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
   
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=b489f392"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -77,27 +77,35 @@
            <div itemprop="articleBody">
              
   <section id="change-log">
-<h1>Change Log<a class="headerlink" href="#change-log" title="Permalink to this heading"></a></h1>
+<h1>Change Log<a class="headerlink" href="#change-log" title="Link to this heading"></a></h1>
+<p><strong>Changes In Version 0.3 (Dec 18, 2026)</strong></p>
+<ul class="simple">
+<li><p><strong>BREAKING CHANGE</strong> The default order of the columns in the files of directed multiplex layers is now <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">target</span></code>: a line <code class="docutils literal notranslate"><span class="pre">X</span> <span class="pre">Y</span></code> is the edge <code class="docutils literal notranslate"><span class="pre">X</span> <span class="pre">-&gt;</span> <span class="pre">Y</span></code>, as in the Cytoscape SIF format and networkx. Before this update, it was read as <code class="docutils literal notranslate"><span class="pre">Y</span> <span class="pre">-&gt;</span> <span class="pre">X</span></code>. To run a directed network written for the earlier releases, add <code class="docutils literal notranslate"><span class="pre">edge_direction:</span> <span class="pre">target_source</span></code> to the config file. A warning is logged when a directed layer is read without this parameter. Undirected networks and bipartite files are not affected</p></li>
+<li><p>NEW <code class="docutils literal notranslate"><span class="pre">edge_direction</span></code> config parameter (<code class="docutils literal notranslate"><span class="pre">source_target</span></code> or <code class="docutils literal notranslate"><span class="pre">target_source</span></code>) and documentation of the direction of the edges in the network files</p></li>
+<li><p>BUG Fixed non-stochastic transition matrices (columns summing to more or less than 1, and RWR scores not summing to 1) for directed multiplex layers combined with bipartites: the intra-multiplex and bipartite normalisations now use the same supra-adjacency matrix (<code class="docutils literal notranslate"><span class="pre">TransitionMatrix</span></code>)</p></li>
+<li><p>BUG Fixed probability leakage for states without intra-multiplex flow in multiplexes with several layers and <code class="docutils literal notranslate"><span class="pre">delta</span> <span class="pre">=</span> <span class="pre">0</span></code>, and guarded against <code class="docutils literal notranslate"><span class="pre">0/0</span></code> <code class="docutils literal notranslate"><span class="pre">NaN</span></code> when the connected bipartite targets have <code class="docutils literal notranslate"><span class="pre">lamb</span> <span class="pre">=</span> <span class="pre">0</span></code></p></li>
+<li><p>BUG Separated directed and undirected graphs in <code class="docutils literal notranslate"><span class="pre">Multiplex.multigraph</span></code>, <code class="docutils literal notranslate"><span class="pre">BipartiteAll.graph</span></code> and <code class="docutils literal notranslate"><span class="pre">BipartiteAll.digraph</span></code> (this duplicated the undirected bipartite edges in the SIF output)</p></li>
+<li><p>BUG Fixed <code class="docutils literal notranslate"><span class="pre">Output.to_sif</span></code> crash (<code class="docutils literal notranslate"><span class="pre">KeyError</span></code> / <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>) on directed multiplex edges</p></li>
+<li><p>CI The tests now run on Python 3.10 to 3.15. Python 3.8 and 3.9 (end of life) are no longer supported or tested: <code class="docutils literal notranslate"><span class="pre">setup.py</span></code> requires Python 3.10 or later</p></li>
+<li><p>BUG Node names such as <code class="docutils literal notranslate"><span class="pre">NA</span></code> or <code class="docutils literal notranslate"><span class="pre">null</span></code> are now kept as text in the bipartite and seed files (they were read as missing values)</p></li>
+<li><p>PERF Faster loading and output, ported from the optimisations proposed by Corentin Drezen (PR #12): edges of the layers and bipartites are added in one call from arrays, <code class="docutils literal notranslate"><span class="pre">MultiplexAll.multigraph</span></code> is built in one pass, the row sums of the bipartite matrices are computed once in <code class="docutils literal notranslate"><span class="pre">TransitionMatrix</span></code> and the geometric mean of the scores is computed with logarithms. The results are identical</p></li>
+<li><p>BUG Fixed <code class="docutils literal notranslate"><span class="pre">NameError</span></code> with <code class="docutils literal notranslate"><span class="pre">aggregation=&quot;sum&quot;</span></code> (missing <code class="docutils literal notranslate"><span class="pre">numpy</span></code> import in <code class="docutils literal notranslate"><span class="pre">Output</span></code>)</p></li>
+<li><p>NEW <code class="docutils literal notranslate"><span class="pre">Multixrank.write_ranking</span></code> returns the ranking, and <code class="docutils literal notranslate"><span class="pre">path</span></code> is optional (nothing is written when <code class="docutils literal notranslate"><span class="pre">path</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>)</p></li>
+<li><p>TST Added directed-edge unit tests in <code class="docutils literal notranslate"><span class="pre">multixrank/tests/test_directed.py</span></code>, and updated the SIF and directed airport snapshots</p></li>
+<li><p>DOC Clarified the convention of <code class="docutils literal notranslate"><span class="pre">lamb</span></code> (<code class="docutils literal notranslate"><span class="pre">lamb[i,j]</span></code> is the jump from the multiplex <code class="docutils literal notranslate"><span class="pre">j</span></code> to the multiplex <code class="docutils literal notranslate"><span class="pre">i</span></code>; each column sums to 1) in the documentation and in the error message of <code class="docutils literal notranslate"><span class="pre">check_lamb</span></code></p></li>
+<li><p>Thanks to all the users of MultiXrank for their support and feedback, and in particular to the contributors of pull requests: Philipp (GitHub: phfr, PR #13) for the directed-edge fixes, Rémi Trimbour (r-trimbour, PR #7) for pointing out the inconsistency in <code class="docutils literal notranslate"><span class="pre">check_lamb</span></code>, Corentin Drezen (cdrezen, PR #12) for the performance optimisations, and galadrielbriere (GitHub, PR #6) for the <code class="docutils literal notranslate"><span class="pre">aggregation</span></code> option of the output. Thanks also to Nicolas Thierry-Mieg, Jedrzej Kubica and Sebastien Dejean for the discussion on the edge convention</p></li>
+</ul>
 <p><strong>Changes In Version 0.2 (Jul 11, 2023)</strong></p>
-<ul>
+<ul class="simple">
 <li><p>works with latest version of scipy (v.1.11.1)</p></li>
 <li><p>works with latest version of networkx (v.3.1)</p></li>
-<li><dl>
-<dt>support different mean for the aggregation of scores across the different layers of each multiplex network</dt><dd><blockquote>
-<div><ul class="simple">
+<li><dl class="simple">
+<dt>support different mean for the aggregation of scores across the different layers of each multiplex network</dt><dd><ul>
 <li><p>‘gmean’: geometric mean, use by default and the only defined for multiXrank &lt; v.0.2</p></li>
 <li><p>‘mean’: arithmetic mean</p></li>
 <li><p>‘hmean’: harmonic mean</p></li>
-</ul>
-</div></blockquote>
-<ul class="simple">
-<li><dl class="simple">
-<dt>‘sum’: sum of nodes score through each layer</dt><dd><ul>
+<li><p>‘sum’: sum of nodes score through each layer</p></li>
 <li><p>‘nomean’: output scores of every layers without mean</p></li>
-</ul>
-</dd>
-</dl>
-</li>
 </ul>
 </dd>
 </dl>
