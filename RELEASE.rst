@@ -1,3 +1,20 @@
+**Changes In Version 0.3 (Dec 18, 2026)**
+
+- **BREAKING CHANGE** The default order of the columns in the files of directed multiplex layers is now ``source target``: a line ``X Y`` is the edge ``X -> Y``, as in the Cytoscape SIF format and networkx. Before this update, it was read as ``Y -> X``. To run a directed network written for the earlier releases, add ``edge_direction: target_source`` to the config file. A warning is logged when a directed layer is read without this parameter. Undirected networks and bipartite files are not affected
+- NEW ``edge_direction`` config parameter (``source_target`` or ``target_source``) and documentation of the direction of the edges in the network files
+- BUG Fixed non-stochastic transition matrices (columns summing to more or less than 1, and RWR scores not summing to 1) for directed multiplex layers combined with bipartites: the intra-multiplex and bipartite normalisations now use the same supra-adjacency matrix (``TransitionMatrix``)
+- BUG Fixed probability leakage for states without intra-multiplex flow in multiplexes with several layers and ``delta = 0``, and guarded against ``0/0`` ``NaN`` when the connected bipartite targets have ``lamb = 0``
+- BUG Separated directed and undirected graphs in ``Multiplex.multigraph``, ``BipartiteAll.graph`` and ``BipartiteAll.digraph`` (this duplicated the undirected bipartite edges in the SIF output)
+- BUG Fixed ``Output.to_sif`` crash (``KeyError`` / ``TypeError``) on directed multiplex edges
+- CI The tests now run on Python 3.10 to 3.15. Python 3.8 and 3.9 (end of life) are no longer supported or tested: ``setup.py`` requires Python 3.10 or later
+- BUG Node names such as ``NA`` or ``null`` are now kept as text in the bipartite and seed files (they were read as missing values)
+- PERF Faster loading and output, ported from the optimisations proposed by Corentin Drezen (PR #12): edges of the layers and bipartites are added in one call from arrays, ``MultiplexAll.multigraph`` is built in one pass, the row sums of the bipartite matrices are computed once in ``TransitionMatrix`` and the geometric mean of the scores is computed with logarithms. The results are identical
+- BUG Fixed ``NameError`` with ``aggregation="sum"`` (missing ``numpy`` import in ``Output``)
+- NEW ``Multixrank.write_ranking`` returns the ranking, and ``path`` is optional (nothing is written when ``path`` is ``None``)
+- TST Added directed-edge unit tests in ``multixrank/tests/test_directed.py``, and updated the SIF and directed airport snapshots
+- DOC Clarified the convention of ``lamb`` (``lamb[i,j]`` is the jump from the multiplex ``j`` to the multiplex ``i``; each column sums to 1) in the documentation and in the error message of ``check_lamb``
+- Thanks to all the users of MultiXrank for their support and feedback, and in particular to the contributors of pull requests: Philipp (GitHub: phfr, PR #13) for the directed-edge fixes, Rémi Trimbour (r-trimbour, PR #7) for pointing out the inconsistency in ``check_lamb``, Corentin Drezen (cdrezen, PR #12) for the performance optimisations, and galadrielbriere (GitHub, PR #6) for the ``aggregation`` option of the output. Thanks also to Nicolas Thierry-Mieg, Jedrzej Kubica and Sebastien Dejean for the discussion on the edge convention
+
 **Changes In Version 0.2 (Jul 11, 2023)**
 
 - works with latest version of scipy (v.1.11.1)

@@ -34,7 +34,7 @@ class Seed:
 
         if not self._seed_list:
 
-            df = pandas.read_csv(self._path, sep="\t", header=None, names=["seeds"], dtype=str)
+            df = pandas.read_csv(self._path, sep="\t", header=None, names=["seeds"], dtype=str, keep_default_na=False)
             seed_list = sorted(set(df["seeds"].to_list()))
 
             ###################################################################

@@ -193,6 +193,23 @@ class TestAirport(unittest.TestCase):
         multiplex_1_score_lst_bak = multiplex_1_df_bak['score'].tolist()
         numpy.testing.assert_almost_equal(multiplex_1_score_lst, multiplex_1_score_lst_bak, self.precision)
 
+    def test_airport_minimal_directed_target_source(self):
+        """edge_direction: target_source reproduces the rankings of the releases before 18 December 2026 for the directed airport network"""
+
+        config_path = os.path.join(self.test_path, 'test_data', 'airport', 'config_minimal_directed_target_source.yml')
+        multixrank_obj = multixrank.Multixrank(config=config_path, wdir=self.wdir_path)
+        rwr_df = multixrank_obj.random_walk_rank()
+
+        outdir_bak_root = os.path.join(self.test_path, 'test_data', 'airport', 'outdir_bak')
+        for suffix, top, degree in [('', None, False), ('_degree', None, True), ('_degree_top5', 5, True)]:
+            outdir_path = os.path.join(self.test_path, 'outdir', 'ranking_directed_target_source' + suffix)
+            outdir_path_bak = os.path.join(outdir_bak_root, 'ranking_default_directed' + suffix + '_target_source')
+            multixrank_obj.write_ranking(rwr_df, path=outdir_path, top=top, degree=degree)
+            for multiplex_file in ['multiplex_1.tsv', 'multiplex_2.tsv', 'multiplex_3.tsv']:
+                df_bak = pandas.read_csv(os.path.join(outdir_path_bak, multiplex_file), sep="\t")
+                df = pandas.read_csv(os.path.join(outdir_path, multiplex_file), sep="\t")
+                numpy.testing.assert_almost_equal(df['score'].tolist(), df_bak['score'].tolist(), self.precision)
+
     def test_airport_minimal_degree(self):
 
         config_path = os.path.join(self.package_path, 'data_example', 'airport', 'config_minimal.yml')

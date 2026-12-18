@@ -77,7 +77,8 @@ Below we explain the numerical parameters needed to run the random walk.
 **lambda**
 
 The parameter 'lambda' is associated with the probability to jump from one multiplex network to another one.
-For instance, lambda\ :sub:`ij`\  represents the probability to jump from the multiplex network i to the multiplex network j.
+For instance, lambda\ :sub:`ij`\  represents the probability to jump from the multiplex network j to the multiplex network i
+(column-to-row convention, as for the transition matrix): the matrix is read column by column, and **each column must sum to 1**.
 
 **graph_type** field: unweighted/weighted, undirected/directed
 
@@ -109,8 +110,27 @@ The multiplex and bipartite graph types as either undirected or directed and unw
      - Yes
      - 11
 
+**Direction of the edges in the network files**
+
+For directed multiplex layers (graph type 10 or 11), the order of the two columns of the TSV files is set by the
+``edge_direction`` parameter of the configuration file (see below). By default, a line ``X Y`` is the edge from ``X`` to ``Y``,
+as in the Cytoscape SIF format and in networkx.
+
+For directed bipartites (graph type 10 or 11), a line ``X Y`` is always the edge from ``X``, a node of the multiplex given as
+``source`` in the configuration file, to ``Y``, a node of the multiplex given as ``target``.
+For undirected networks (graph type 00 or 01) the order of the columns does not matter.
+
 **self_loops**
 
 - The 'self_loops' parameter defines whether self loops are removed or not
 - This parameter is a Boolean and takes values 0 or 1.
 - Setting this parameter to 1, it solves the problem of zero columns in the transition matrix if the network was wrongly built.
+
+**edge_direction**
+
+- The 'edge_direction' parameter defines the order of the two columns in the files of the **directed multiplex layers**.
+- ``source_target`` (default): a line ``X Y`` is the edge from ``X`` to ``Y``, as in the Cytoscape SIF format and in networkx.
+- ``target_source``: a line ``X Y`` is the edge from ``Y`` to ``X``. This was the convention of all the releases before 18 December 2026
+  (column-to-row convention of the transition matrix): set this value to run directed networks written for these releases.
+- It does not change the bipartite files, nor undirected networks.
+- Whatever its value, ``to_sif`` writes the directed edges from the node where the random walker leaves to the node where it arrives.

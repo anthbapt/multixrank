@@ -19,9 +19,7 @@ class TransitionMatrix:
 
         if self._transition_matrixcoo is None:
             bipartite_matrix = self.bipartite_matrix
-            self.multiplexall_supra_adj_matrix_list = []
-            for i, multiplex_obj in enumerate(self.multiplex_all.multiplex_tuple):
-                self.multiplexall_supra_adj_matrix_list.append(multiplex_obj.supra_adj_matrixcoo)
+            self.multiplexall_supra_adj_matrix_list = self.multiplex_all.supra_adj_matrix_list
 
             size1 = len(self.multiplex_all.multiplex_tuple)
             self.get_normalization_Diago()
@@ -96,11 +94,13 @@ class TransitionMatrix:
         tot_strength_nodes_alpha = adjacency.sum(axis=0)
         diago_up = list(tot_strength_nodes_alpha.flat)
         diago_down = list(tot_strength_nodes_alpha.flat)
-        
+
+        diago_sum = sum(diago)  # computed once, not at each iteration of the loop below
+
         for k in range(multiplexall_node_count_list[alpha] *
                        multiplexall_layer_count_list[alpha]):
             # add for loop for each element in diago (each element correspond to a bipartite matrix, [i,i] list of 0)
-            if sum(diago)[k] == 0 : # pas de bipartite
+            if diago_sum[k] == 0 : # pas de bipartite
                 diago_up[k] = 0
                 if diago_down[k] == 0:
                     diago_down[k] = 1
@@ -159,8 +159,7 @@ class TransitionMatrix:
         # list with layer count for each multiplex
         self_L = [len(x.layer_tuple) for x in self.multiplex_all.multiplex_tuple]
         for k in range(len(diago_up)):
-            if (self_L[beta] == 1) and (adjacency[
-                                            k] == 0):  # node not in multiplex alpha, only in bip
+            if adjacency[k] == 0:  # no intra-multiplex outgoing edges, only bipartite
                 diago_up[k] = 0
                 list_value_diago = numpy.zeros(len(self_L))
                 for l in range(len(self_L)):
@@ -173,6 +172,8 @@ class TransitionMatrix:
                         norm += list_value_diago[l]
                 if diago_down[k] == 0:
                     diago_down[k] = 1
+                elif norm == 0:
+                    diago_down[k] = 0
                 else:
                     diago_down[k] = (self.lamb[alpha, beta] / norm) * (
                                 1 / diago_down[k])

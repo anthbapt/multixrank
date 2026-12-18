@@ -159,14 +159,17 @@ class Multixrank(object):
 
         return rwr_ranking_df
 
-    def write_ranking(self, random_walk_rank: pandas.DataFrame, path: str, top: int = None, aggregation: str = "gmean", degree: bool = False):
+    def write_ranking(self, random_walk_rank: pandas.DataFrame, path: str = None, top: int = None, aggregation: str = "gmean", degree: bool = False) -> pandas.DataFrame:
         """Writes the 'random walk results' to a subnetwork with the 'top' nodes as a SIF format (See Cytoscape documentation)
 
         Args:
             rwr_ranking_df (pandas.DataFrame) : A pandas Dataframe with columns: multiplex, node, layer, score, which is the output of the random_walk_rank function
-            path (str): Path to the SIF file
+            path (str): Path to the output directory. If None, no file is written
             top (int): Top nodes based on the random walk score to be included in the SIF file
             aggregation (str): One of "nomean", "gmean", "hmean", "mean", or "sum"
+
+        Returns:
+            pandas.DataFrame: the ranking that is written to the output files
         """
 
         if not (aggregation in ['nomean', 'gmean', 'hmean', 'mean', 'sum']):
@@ -175,7 +178,10 @@ class Multixrank(object):
             sys.exit(1)
         
         output_obj = Output(random_walk_rank, self.multiplexall_obj, top=top, top_type="layered", aggregation=aggregation)
-        output_obj.to_tsv(outdir=path, degree=degree)
+        if path is not None:
+            output_obj.to_tsv(outdir=path, degree=degree)
+
+        return output_obj._df
 
     def to_sif(self, random_walk_rank: pandas.DataFrame, path: str, top: int = None, top_type: str = 'layered', aggregation: str = 'gmean'):
         """Writes the 'random walk results' to a subnetwork with the 'top' nodes as a SIF format (See Cytoscape documentation)

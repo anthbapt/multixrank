@@ -38,6 +38,19 @@ class ConfigParser:
         if 'self_loops' in self.config_dic:
             self.self_loops = bool(int(self.config_dic['self_loops']))
 
+        # This parameter defines the order of the two columns in the files of the directed multiplex layers:
+        #   source_target (default): a line "X Y" is the edge X -> Y, as in the Cytoscape SIF format and networkx
+        #   target_source: a line "X Y" is the edge Y -> X (former convention, used by all the releases before 18 December 2026)
+        self.edge_direction_is_set = 'edge_direction' in self.config_dic
+        self._edge_direction_warned = False
+        self.edge_direction = 'source_target'
+        if self.edge_direction_is_set:
+            self.edge_direction = str(self.config_dic['edge_direction']).strip()
+            if self.edge_direction not in ['source_target', 'target_source']:
+                logger.error('The edge_direction parameter must take one of these values: "source_target" or '
+                             '"target_source". Current value: {}'.format(self.edge_direction))
+                sys.exit(1)
+
     def parse(self):
 
         """Parses the config yaml file and give fields to specialized functions"""
@@ -212,7 +225,13 @@ class ConfigParser:
 
                 layer_abs_path = os.path.join(self.wdir, layer_key)
                 layer_obj = MultiplexLayer(key=layer_key, abspath=layer_abs_path,
-                                           graph_type=graph_type_lst[layer_idx], multiplex=multiplex_key, tau=tau_lst[layer_idx], self_loops=self.self_loops)
+                                           graph_type=graph_type_lst[layer_idx], multiplex=multiplex_key, tau=tau_lst[layer_idx], self_loops=self.self_loops,
+                                           edge_direction=self.edge_direction)
+                if (graph_type_lst[layer_idx][0] == '1') and not self.edge_direction_is_set and not self._edge_direction_warned:
+                    self._edge_direction_warned = True
+                    logger.warning('Directed layers are read with edge_direction=source_target (default): a line "X Y" is the edge X -> Y. '
+                                   'The releases before 18 December 2026 read it as Y -> X: set "edge_direction: target_source" in the config file '
+                                   'to keep the former convention.')
                 multiplex_node_list = sorted([*set(multiplex_node_list + [*layer_obj.networkx.nodes])])
                 layer_obj_list.append(layer_obj)
 

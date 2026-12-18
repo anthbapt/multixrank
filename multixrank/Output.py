@@ -1,4 +1,5 @@
 import os
+import numpy as np
 import pandas
 import pathlib
 from scipy.stats import mstats
@@ -22,7 +23,11 @@ class Output:
         multiplex_node_prob_zero_df['score'] = 0
 
         if (self.aggregation == "gmean"):
-            self._df = (self._df.loc[self._df.score > 0]).groupby(['multiplex', 'node']).agg({'score': mstats.gmean}).reset_index()
+            # geometric mean computed as exp(mean(log(score))), which is much faster than scipy's mstats.gmean in a groupby
+            positive_df = self._df.loc[self._df.score > 0]
+            log_score_df = positive_df.assign(score=np.log(positive_df.score))
+            self._df = log_score_df.groupby(['multiplex', 'node'])['score'].mean().reset_index()
+            self._df['score'] = np.exp(self._df['score'])
         elif (self.aggregation == "hmean"):
             self._df = (self._df.loc[self._df.score > 0]).groupby(['multiplex', 'node']).agg({'score': mstats.hmean}).reset_index()
         elif (self.aggregation == "mean"):
@@ -55,7 +60,7 @@ class Output:
     def to_sif(self, bipartiteall, path: str):
         pathlib.Path(os.path.dirname(path)).mkdir(exist_ok=True, parents=True)
         out_lst = []  # list of edges with relation type to write
-        selected_nodes = self._df.node.tolist()
+        selected_nodes = set(self._df.node.tolist())  # set: fast membership tests
 
         # Multiplex undirected edges
         for u, v, edgeidx in self.multiplexall.multigraph.edges:
@@ -65,10 +70,9 @@ class Output:
 
         # Multiplex directed edges
         for u, v, edgeidx in self.multiplexall.multidigraph.edges:
-            if u in selected_nodes or v in selected_nodes:
-                edge_data_dic = self.multiplexall.multigraph.get_edge_data(u, v)
-                for edge_key in edge_data_dic:
-                    out_lst.append((u, edge_data_dic['network_key'], v))
+            if (u in selected_nodes) or (v in selected_nodes):
+                edge_data_dic = self.multiplexall.multidigraph.get_edge_data(u, v, edgeidx)
+                out_lst.append((u, edge_data_dic['network_key'], v))
 
         # Bipartite undirected edges
         for u, v in bipartiteall.graph.edges:

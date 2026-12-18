@@ -59,16 +59,21 @@ class Bipartite:
             if self.graph_type[0] == '1':  # undirected/directed layer (0/1)
                 networkx_graph_obj = networkx.DiGraph()
 
-            multiplex_layer_edge_list_df = pandas.read_csv(self.abspath, sep="\t", header=None, names=names, dtype=dtype, usecols=usecols)
+            multiplex_layer_edge_list_df = pandas.read_csv(self.abspath, sep="\t", header=None, names=names, dtype=dtype, usecols=usecols, keep_default_na=False)
             # remove df lines with self-loops, ie source==target
             if not self.self_loops:
                 multiplex_layer_edge_list_df = multiplex_layer_edge_list_df.loc[
                     ~(multiplex_layer_edge_list_df.col1 == multiplex_layer_edge_list_df.col2)]
-            multiplex_layer_edge_list_df['network_key'] = self.key
-
-            self._networkx = networkx.from_pandas_edgelist(
-                df=multiplex_layer_edge_list_df, source='col2', target='col1',
-                edge_attr=edge_attr, create_using=networkx_graph_obj) # changed
+            # edges are added in one call from numpy arrays, which is faster than networkx.from_pandas_edgelist
+            sources = multiplex_layer_edge_list_df['col2'].to_numpy()
+            targets = multiplex_layer_edge_list_df['col1'].to_numpy()
+            if self.graph_type[1] == '1':  # weighted
+                weights = multiplex_layer_edge_list_df['weight'].to_numpy()
+                edge_lst = [(s, t, {'network_key': self.key, 'weight': w}) for s, t, w in zip(sources, targets, weights)]
+            else:
+                edge_lst = [(s, t, {'network_key': self.key}) for s, t in zip(sources, targets)]
+            networkx_graph_obj.add_edges_from(edge_lst)
+            self._networkx = networkx_graph_obj
 
             self._networkx.remove_edges_from(networkx.selfloop_edges(self._networkx))
 

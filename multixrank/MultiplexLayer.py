@@ -11,7 +11,7 @@ class MultiplexLayer:
 
     """Multiplex layer"""
 
-    def __init__(self, key, abspath, graph_type, multiplex, tau, self_loops):
+    def __init__(self, key, abspath, graph_type, multiplex, tau, self_loops, edge_direction='source_target'):
 
         """
 
@@ -25,6 +25,10 @@ class MultiplexLayer:
 
             multiplex: str
             Parent multiplex key
+
+            edge_direction: str
+            'source_target' (default): the first column of a directed layer file is the source of the edge;
+            'target_source': the first column is the target (former convention, used by all the releases before 18 December 2026)
         """
 
         self.key = key
@@ -33,6 +37,7 @@ class MultiplexLayer:
         self.tau = tau
         self.graph_type = graph_type
         self.self_loops = self_loops
+        self.edge_direction = edge_direction
 
         if not os.path.isfile(abspath):  # error if path not exist
             logger.error("This path does not exist: {}".format(abspath))
@@ -75,10 +80,21 @@ class MultiplexLayer:
             if not self.self_loops:
                 multiplex_layer_edge_list_df = multiplex_layer_edge_list_df.loc[
                     ~(multiplex_layer_edge_list_df.source == multiplex_layer_edge_list_df.target)]
-            multiplex_layer_edge_list_df['network_key'] = self.key
-            self._networkx = networkx.from_pandas_edgelist(
-                df=multiplex_layer_edge_list_df, source='source',
-                target='target', create_using=networkx_graph_obj, edge_attr=edge_attr)
+            # edge_direction: "source_target" (first column = source of the edge) or "target_source" (first column = target)
+            # (only matters for directed layers)
+            source_col, target_col = 'source', 'target'
+            if (self.graph_type[0] == '1') and (self.edge_direction == 'target_source'):
+                source_col, target_col = 'target', 'source'
+            # edges are added in one call from numpy arrays, which is faster than networkx.from_pandas_edgelist
+            sources = multiplex_layer_edge_list_df[source_col].to_numpy()
+            targets = multiplex_layer_edge_list_df[target_col].to_numpy()
+            if self.graph_type[1] == '1':  # weighted
+                weights = multiplex_layer_edge_list_df['weight'].to_numpy()
+                edge_lst = [(s, t, {'network_key': self.key, 'weight': w}) for s, t, w in zip(sources, targets, weights)]
+            else:
+                edge_lst = [(s, t, {'network_key': self.key}) for s, t in zip(sources, targets)]
+            networkx_graph_obj.add_edges_from(edge_lst)
+            self._networkx = networkx_graph_obj
 
             self._networkx.remove_edges_from(networkx.selfloop_edges(self._networkx))
 

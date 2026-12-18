@@ -34,9 +34,8 @@ class MultiplexAll:
         """Creates undirected networkx multigraph"""
 
         if self._multigraph is None:
-            self._multigraph = networkx.MultiGraph()
-            for multiplex in self.multiplex_tuple:
-                self._multigraph = networkx.compose(self._multigraph, multiplex.multigraph)
+            multigraph_lst = [networkx.MultiGraph()] + [multiplex.multigraph for multiplex in self.multiplex_tuple]
+            self._multigraph = networkx.compose_all(multigraph_lst)  # one pass instead of one graph copy per multiplex
         return self._multigraph
 
     @property
