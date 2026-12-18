@@ -34,6 +34,10 @@ class Multixrank(object):
         Args:
             config (str): Path to the configuration file in YML format. Paths will be used relative to the wdir path variable below
             wdir (str): Path to the working directory that will be as starting point to the paths in the config file.
+            pr (array-like): Optional personalised PageRank restart vector, used instead of the seed file. One non-negative weight per node, the nodes of
+                the first multiplex first, then those of the second multiplex, etc., each in the order of ``multiplexall_obj.multiplex_tuple[i].nodes``.
+                The weight of a node is divided equally between its layers. It is rescaled to sum to 1. A ValueError is raised if the length is wrong or
+                if the weights are negative, not finite or all zero.
         """
 
         #######################################################################
@@ -94,6 +98,13 @@ class Multixrank(object):
         if type(self.pr) == type(None):
             self.seed_obj = config_parser_obj.seed_obj
         else:
+            pr = numpy.asarray(self.pr, dtype=float)
+            node_count = sum(self.multiplexall_node_count_list)
+            if pr.ndim != 1 or pr.shape[0] != node_count:
+                raise ValueError("pr must be a vector with one value per node ({} nodes in the multiplexes), got shape {}".format(node_count, pr.shape))
+            if not numpy.isfinite(pr).all() or (pr < 0).any() or pr.sum() <= 0:
+                raise ValueError("pr must contain finite non-negative values with a positive sum")
+            self.pr = pr
             N = copy.deepcopy(self.multiplexall_node_count_list)
             N.insert(0,0)
             L = self.multiplex_layer_count_list

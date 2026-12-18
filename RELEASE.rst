@@ -3,6 +3,7 @@
 - Version 0.4.0 was tagged on GitHub but not published on PyPI: its changes (below) are released on PyPI in this version. Users of PyPI go directly from 0.3 to 0.4.1
 - MAINT Removed the deprecation warnings of recent SciPy and pandas versions. The results are identical
 - BUG Fixed the restart vector of the personalised PageRank (``pr`` argument) for multiplexes with several layers: a non-uniform ``pr`` put its weights on the wrong nodes (``numpy.repeat`` instead of ``numpy.tile``). A uniform ``pr`` and the seed-file strategy were not affected. The bug was present in the former releases, including 0.3. Reported and fixed by Philipp (@phfr), PR #14
+- BUG ``pr`` is now validated and documented: a list is accepted, and a vector of the wrong length, with negative or non-finite values, or with all zeros (which gave ``NaN`` scores) raises a clear ``ValueError``
 
 **Changes In Version 0.4.0 (Dec 18, 2026, GitHub only)**
 

@@ -10,6 +10,7 @@ Version 0.4.0 was tagged on GitHub but was **not published on PyPI**: its change
 
 * MAINT Removed the deprecation warnings of recent SciPy and pandas versions (`scipy.sparse.diags` with an integer input, `scipy.sparse.csr` namespace, in-place sorting of the ranking). The results are identical.
 * BUG Fixed the restart vector of the personalised PageRank (`pr` argument of `Multixrank`) for multiplexes with several layers: the node weights were expanded with `numpy.repeat` although the states are ordered layer by layer, so a non-uniform `pr` put its weights on the wrong nodes (for example `pr = [1, 0, 0]` on 2 layers gave `[.5, .5, 0, 0, 0, 0]` instead of `[.5, 0, 0, .5, 0, 0]`). A uniform `pr` and the seed-file strategy were not affected. The bug was already present in the former releases, including 0.3. Reported and fixed by Philipp ([@phfr](https://github.com/phfr)), pull request [#14](https://github.com/anthbapt/multixrank/pull/14), together with unit tests.
+* BUG `pr` is now validated and documented: a list is accepted, and a vector of the wrong length (which was silently truncated, or raised a cryptic shape error), with negative or non-finite values, or with all zeros (which gave `NaN` scores) raises a clear `ValueError`.
 
 ---
 
