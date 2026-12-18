@@ -4,9 +4,9 @@ All notable changes to MultiXrank are documented in this file.
 
 ---
 
-## [0.3] - 2026-12-18
+## [0.4.0] - 2026-12-18
 
-The changes of 18 December 2026 are kept under version 0.3: the version number is unchanged. They are referred to below as "this update", and "the former releases" are all the releases before 18 December 2026.
+This version contains the changes of 18 December 2026. The number 0.3 had already been published on PyPI with the former code, so these changes are released as 0.4.0. They are referred to below as "this update", and "the former releases" are all the releases before 18 December 2026 (including 0.3).
 
 This update fixes bugs in the handling of directed networks (transition matrix normalisation, graph construction and SIF export), changes the default order of the columns of directed multiplex layer files, and adds the `edge_direction` parameter to keep the former order.
 

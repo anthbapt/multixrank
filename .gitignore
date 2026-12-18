@@ -2,3 +2,7 @@
 __pycache__
 multixrank.egg-info
 dist
+
+.DS_Store
+doc/_build/
+build/

@@ -1,4 +1,4 @@
-**Changes In Version 0.3 (Dec 18, 2026)**
+**Changes In Version 0.4.0 (Dec 18, 2026)**
 
 - **BREAKING CHANGE** The default order of the columns in the files of directed multiplex layers is now ``source target``: a line ``X Y`` is the edge ``X -> Y``, as in the Cytoscape SIF format and networkx. Before this update, it was read as ``Y -> X``. To run a directed network written for the earlier releases, add ``edge_direction: target_source`` to the config file. A warning is logged when a directed layer is read without this parameter. Undirected networks and bipartite files are not affected
 - NEW ``edge_direction`` config parameter (``source_target`` or ``target_source``) and documentation of the direction of the edges in the network files

@@ -93,5 +93,6 @@ setup(
     package_dir={'multixrank': 'multixrank'},
     package_data={'multixrank': data_example_file_list},
     install_requires=['networkx', 'numpy', 'pandas', 'psutil', 'pyyaml', 'scipy'],
+    python_requires='>=3.10',
     entry_points={},
 )

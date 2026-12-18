@@ -24,7 +24,7 @@ class TestOutput(unittest.TestCase):
         self.assertTrue((ranking.score.diff().dropna() <= 0).all())  # sorted by decreasing score
 
     def test_aggregations(self):
-        """all aggregations run, including 'sum' (NameError before 0.3)"""
+        """all aggregations run, including 'sum' (NameError before 0.4.0)"""
         positive = self.rwr.loc[self.rwr.score > 0]
         for aggregation in ['gmean', 'hmean', 'mean', 'sum']:
             ranking = self.mx.write_ranking(self.rwr, aggregation=aggregation)
