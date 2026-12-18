@@ -97,7 +97,8 @@ class Multixrank(object):
             N = copy.deepcopy(self.multiplexall_node_count_list)
             N.insert(0,0)
             L = self.multiplex_layer_count_list
-            temp = [numpy.repeat((self.pr[numpy.sum(N[:i]):numpy.sum(N[:i+1])]/L[i-1]),L[i-1]) for i in range(1,len(L)+1)]
+            # states are ordered layer by layer ([n0@L1, ..., nN@L1, n0@L2, ...]): tile, not repeat
+            temp = [numpy.tile((self.pr[numpy.sum(N[:i]):numpy.sum(N[:i+1])]/L[i-1]),L[i-1]) for i in range(1,len(L)+1)]
             self.pr = numpy.concatenate(temp)
 
     # 1.3.3 :
